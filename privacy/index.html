@@ -176,11 +176,11 @@
     <p class="lede">
       Bill-e maakt digitale kassabonnen. Daarbij verwerken we zo min mogelijk
       persoonsgegevens — en wat we verwerken, gebruiken we alleen waarvoor je
-      het ons gaf. Dit is de volledige lijst.
+      het ons gaf. Hieronder lees je wat dat is.
     </p>
     <div class="byline">
       <span>BILL-E · APELDOORN</span>
-      <span>LAATST BIJGEWERKT · 21 DECEMBER 2026 (COOKIES)</span>
+      <span>LAATST BIJGEWERKT · 21 DECEMBER 2026</span>
     </div>
 
     <article>
@@ -198,18 +198,58 @@
         <li><b>Contactformulier op bill-e.com</b> — je e-mailadres en (optioneel)
           je organisatie. We gebruiken dit alleen om je updates over Bill-e te
           sturen. Geen spam, geen doorverkoop, uitschrijven kan altijd.</li>
-        <li><b>Activatie van een zaak (winkel of horecazaak)</b> — bij het
-          activeren van een Bill-e tag vragen we de naam en het adres van de
-          zaak, plus de naam, het e-mailadres en (optioneel) het telefoonnummer
-          van de contactpersoon. We gebruiken dit voor het account en voor
-          service-berichten over de tag.</li>
-        <li><b>Bongegevens</b> — van aangesloten zaken leggen we kassabonnen
-          digitaal vast: artikelen, bedragen, BTW en het tijdstip. Een bon bevat
-          géén naam, rekeningnummer of andere persoonsgegevens van de klant.</li>
+        <li><b>Zaken die Bill-e gebruiken (winkel of horecazaak)</b> — het
+          e-mailadres dat je bij het instellen van het Bill-e-kastje invult (daar
+          sturen we de activatielink heen), de naam en het adres van de zaak, en de
+          naam en (optioneel) het telefoonnummer van de contactpersoon. Het adres
+          zoeken we op via PDOK, de adressendienst van de overheid. Ook bewaren we
+          technische gegevens van het kastje en van de kassa waar een bon vandaan
+          komt, zoals het netwerkadres. We gebruiken dit voor het account, voor
+          service-berichten en om storingen op te lossen.</li>
+        <li><b>Kassabonnen</b> — zie <a href="#bonnen">Wat er met je bon gebeurt</a>.</li>
+        <li><b>De Bill-e app</b> (nog in ontwikkeling) — je bonnen en notities staan
+          op je eigen telefoon; een account hoeft niet. Maak je er toch een, dan
+          bewaren we je e-mailadres, welke bonnen je hebt opgeslagen en je notities,
+          zodat je ze terugkrijgt op een nieuwe telefoon. Je verwijdert je account
+          zelf in de app.</li>
         <li><b>Websitestatistieken</b> — alleen als je dat goedvindt, meten we op
           bill-e.com met Google Analytics en Microsoft Clarity hoe de site wordt
           gebruikt. Zie <a href="#cookies">Cookies en statistieken</a>. De webpagina van de
           bon (receipt.bill-e.com) bevat <b>geen</b> statistiek- of advertentiescripts.</li>
+      </ul>
+
+      <p>
+        Dit mag volgens de wet omdat je toestemming geeft (het contactformulier en
+        statistieken), of omdat het nodig is voor wat je met ons afspreekt (het
+        account van een zaak en de app) of om Bill-e veilig en werkend te houden
+        (technische gegevens).
+      </p>
+
+      <h2 id="bonnen" style="scroll-margin-top:80px;">Wat er met je bon gebeurt</h2>
+      <p>
+        Koop je iets bij een zaak met Bill-e, dan stuurt de kassa de bon naar ons. We
+        verwerken die bon voor de zaak. Vragen erover mag je aan de zaak stellen, maar
+        ook aan ons.
+      </p>
+      <ul>
+        <li><b>Wat erop staat</b> — wat de zaak op de bon zet: artikelen, bedragen,
+          btw, datum, tijd en bonnummer. Meestal staat er niets over jou op, maar het
+          kan wel. Denk aan een deel van je pasnummer (als het pinbonnetje erbij zit),
+          een klantnummer, de naam van de medewerker of, bij een factuur of
+          bestelling, je eigen naam.</li>
+        <li><b>Uitlezen met AI</b> — we bewaren de bon zoals de kassa hem stuurde en
+          lezen hem automatisch uit, vaak met kunstmatige intelligentie (AI) van
+          Anthropic in de Verenigde Staten. Die krijgt daarvoor de inhoud van de hele
+          bon. Anthropic traint er geen AI mee en verwijdert hem binnen 30 dagen,
+          behalve als de wet iets anders vraagt of bij een vermoeden van misbruik.</li>
+        <li><b>Je eigen link</b> — elke bon krijgt een vaste link, zodat je hem later
+          terugvindt. Iedereen met die link kan de bon zien. Deel hem dus alleen met
+          wie hem mag zien.</li>
+        <li><b>Tellen</b> — we tellen per zaak en per dag hoe vaak bonnen worden
+          geopend en bewaard. Daar staat niet bij door wie.</li>
+        <li><b>Techniek</b> — net als bij elke website zien onze servers kort je
+          IP-adres. De hulpmiddelen om je bon als foto of PDF te bewaren komen van
+          Cloudflare, dat daarbij ook je IP-adres ziet.</li>
       </ul>
 
       <h2 id="cookies" style="scroll-margin-top:80px;">Cookies en statistieken</h2>
@@ -258,25 +298,39 @@
       <ul>
         <li><b>Formspree</b> — verwerkt de inzendingen van het contactformulier.</li>
         <li><b>Vercel</b> — host de website en de webpagina's van de bonnen.</li>
-        <li><b>Supabase</b> — de database waarin bonnen en accountgegevens staan.</li>
+        <li><b>Supabase</b> — de database waarin bonnen en accountgegevens staan, op servers in Londen.</li>
+        <li><b>Anthropic</b> — leest bonnen uit met AI.</li>
+        <li><b>Resend</b> — verstuurt activatielinks, inlogcodes en service-berichten. Mails blijven daar 30 dagen bewaard.</li>
+        <li><b>Cloudflare en jsDelivr</b> — leveren hulpbestanden voor de webpagina van de bon en de beheerpagina.</li>
         <li><b>Google Analytics &amp; Microsoft Clarity</b> — websitestatistieken op bill-e.com, alleen na jouw toestemming.</li>
       </ul>
+      <p>
+        Een deel van deze diensten zit buiten de Europese Unie. Voor het Verenigd
+        Koninkrijk heeft de EU vastgesteld dat gegevens daar goed beschermd zijn. Met
+        Anthropic, Resend en Formspree, in de Verenigde Staten, gelden de
+        standaardcontractbepalingen van de Europese Commissie.
+      </p>
 
       <h2>Hoe lang we gegevens bewaren</h2>
       <p>
         Contactgegevens bewaren we zolang je op de hoogte gehouden wilt worden;
         na een uitschrijving verwijderen we ze. Accountgegevens van een zaak
-        bewaren we zolang de zaak Bill-e gebruikt. Bongegevens bewaren we voor
-        de aangesloten zaak — bewaartermijnen daarvoor volgen de regels van de
-        Belastingdienst (zie onze <a href="/bonnetjes-bewaren">gids over bonnetjes
-        bewaren</a>).
+        bewaren we zolang de zaak Bill-e gebruikt. App-gegevens bewaren we tot je je
+        account verwijdert.
+      </p>
+      <p>
+        Bonnen verwijderen we nu niet automatisch, zodat je link blijft werken en de
+        zaak haar administratie compleet houdt. Wil je dat een bon verdwijnt, mail
+        ons dan de link. We regelen het samen met de zaak.
       </p>
 
       <h2>Je rechten</h2>
       <p>
         Je mag altijd opvragen welke gegevens we van je hebben, ze laten
-        corrigeren of laten verwijderen. Eén mail naar
-        <a href="mailto:berend@bill-e.com">berend@bill-e.com</a> is genoeg.
+        corrigeren, laten verwijderen of in een bestand meekrijgen. Je mag ook
+        bezwaar maken, of toestemming weer intrekken. Eén mail naar
+        <a href="mailto:berend@bill-e.com">berend@bill-e.com</a> is genoeg; je krijgt
+        binnen een maand antwoord.
         Ben je het ergens niet mee eens, dan kun je ook een klacht indienen bij
         de <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.
       </p>

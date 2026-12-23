@@ -667,85 +667,81 @@
     }
     /* ─────────────── AUDIENCE ─────────────── */
     .who { border-top: 1px solid var(--rule); }
-    .who-grid {
-      position: relative;
-    }
-    .who-grid-track {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .who-card {
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      padding: 32px;
-      background: var(--paper);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      min-height: 320px;
-      position: relative;
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s, background .25s;
-      cursor: default;
-    }
-    @media (hover: hover) {
-      .who-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 40px -25px rgba(14,17,22,0.4);
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--bg);
-      }
-      .who-card:hover .who-desc { color: rgba(241,236,224,0.74); }
-      .who-card:hover .who-num { color: color-mix(in oklab, var(--bg) 60%, transparent); }
-      .who-card:hover .who-num b { color: var(--signal); }
-      .who-card:hover .who-foot { border-color: rgba(241,236,224,0.18); }
-      .who-card:hover .who-title {
-        background: var(--signal);
-        color: var(--signal-ink);
-        box-shadow: 6px 0 0 var(--signal), -6px 0 0 var(--signal);
-      }
-      .who-card:hover .tag { border-color: rgba(241,236,224,0.22); color: rgba(241,236,224,0.85); }
-    }
-
-    .who-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-    }
-
-
-    .who-title {
+    .who-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+    .who-list > div { border-top: 1px solid var(--ink); padding-top: 20px; }
+    .who-list h3 {
       font-family: 'Newsreader', serif;
-      font-size: 32px;
+      font-weight: 400;
+      font-size: 27px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .who-list p { font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+
+    .own { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: center; margin-top: 96px; }
+    .own > div { min-width: 0; }
+    .own h3 {
+      font-family: 'Newsreader', serif;
+      font-weight: 400;
+      font-size: clamp(30px, 3.2vw, 42px);
+      line-height: 1.08;
       letter-spacing: -0.025em;
-      line-height: 1;
-      align-self: flex-start;
-      transition: background .25s ease, color .25s ease, box-shadow .25s ease;
     }
-    .who-desc { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
-    .who-card[data-featured="true"] .who-desc { /* set above */ }
+    .own h3 em { color: var(--accent); }
+    .own dl { margin: 28px 0 32px; }
+    .own dl > div { padding: 14px 0; border-top: 1px solid var(--rule); }
+    .own dt { font-size: 15.5px; font-weight: 500; color: var(--ink); }
+    .own dd { margin-top: 3px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+    .own-client { margin-top: 56px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+    .own-client a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
-    .who-foot {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    /* the merchant's own page (receipt.bill-e.com/beheer), with example figures */
+    .bh {
+      background: var(--bg);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -36px rgba(14,17,22,0.45);
     }
-
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 9px;
+    .bh-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .bh-wm { font-family: 'Newsreader', serif; font-size: 20px; letter-spacing: -0.02em; }
+    .bh-wm i { color: var(--accent); }
+    .bh-wm small { margin-left: 8px; font-family: 'Geist', sans-serif; font-size: 13px; letter-spacing: 0; color: var(--muted); }
+    .bh-shop {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
       border: 1px solid var(--rule-strong);
       border-radius: 999px;
-      color: var(--ink-2);
+      font-size: 13px;
+      white-space: nowrap;
     }
+    .bh-body { padding: 20px; display: grid; gap: 14px; }
+    .bh-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bh-box { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; min-width: 0; }
+    .bh-k { font-size: 12.5px; color: var(--muted); }
+    .bh-v { margin-top: 4px; font-family: 'Newsreader', serif; font-size: 27px; line-height: 1.1; letter-spacing: -0.02em; }
+    .bh-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+    }
+    .bh-line:last-child { border-bottom: none; padding-bottom: 0; }
+    .bh-line span:first-child { min-width: 0; }
+    .bh-line small { display: block; font-size: 12.5px; color: var(--muted); }
+    .bh-line .amt { font-family: 'JetBrains Mono', monospace; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .bh-btn { padding: 8px 13px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .bh-bars { display: flex; align-items: flex-end; gap: 6px; height: 74px; margin-top: 12px; }
+    .bh-bars i { flex: 1; height: calc(var(--h) * 1%); background: var(--accent-soft); border-radius: 2px 2px 0 0; }
+    .bh-bars i.max { background: var(--accent); }
+    .bh-hours { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .bh-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
 
     /* ─────────────── FAQ ─────────────── */
@@ -1041,7 +1037,7 @@
     .receipt-stage { flex-direction: column; align-items: center; }
     .hero-unit {
       position: relative;
-      margin: 18px 90px 0 0;
+      margin: 44px 90px 0 0;
       pointer-events: none;
     }
     .hero-unit .unit { --mm: 2.5px; }
@@ -1893,20 +1889,16 @@
       .receipt-stage { justify-content: flex-start; }
       section { padding: 72px 24px; }
       .section-head { grid-template-columns: 1fr; gap: 20px; }
-      .who-grid-track { grid-template-columns: 1fr; }
+      .who-list { grid-template-columns: 1fr; gap: 32px; }
+      .own { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; }
       .contact-inner { grid-template-columns: 1fr; gap: 40px; padding: 72px 24px; }
       nav.top { padding: 14px 20px; }
       .nav-meta { display: none; }
       .nav-links { gap: 16px; }
-      .hero-meta { grid-template-columns: 1fr 1fr; }
-      .hero-meta > div { padding: 10px 0; }
-      .hero-meta > div + div { border-left: none; padding-left: 0; }
-      .hero-meta > div:nth-child(2) { border-left: 1px solid var(--rule); padding-left: 18px; }
       .m-cta { flex-direction: column; align-items: flex-start; gap: 22px; }
       .about-grid { grid-template-columns: 1fr; gap: 44px; }
 
-      .hero-unit { margin: 14px 70px 0 0; }
-      .hero-unit .unit { --mm: 2.1px; }
+      .hero-unit { margin: 48px 84px 0 0; }
 
       .k-grid { grid-template-columns: 1fr; gap: 32px; }
       .k-visual { min-height: 340px; }
@@ -2001,6 +1993,26 @@
     }
 
     @media (max-width: 600px) {
+      .hero { padding: 48px 24px 56px; }
+      .hero-cta { flex-wrap: wrap; gap: 10px; }
+      .bh-top { padding: 12px 14px; }
+      .bh-body { padding: 14px; gap: 10px; }
+      .bh-row { gap: 10px; }
+      .bh-box { padding: 12px 14px; }
+      .bh-v { font-size: 22px; white-space: nowrap; }
+      .receipt-stage { margin-top: 12px; }
+      .hero-cta .btn { padding: 14px 18px; white-space: nowrap; }
+      .stamp { width: 78px; height: 78px; top: -44px; right: -12px; font-size: 7.5px; letter-spacing: 0.12em; }
+      /* the three facts: one full line each, so none is left dangling */
+      .hero-meta { grid-template-columns: 1fr; margin-top: 8px; padding-top: 0; max-width: none; }
+      .hero-meta > div,
+      .hero-meta > div + div {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+        padding: 14px 0;
+        border-left: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .hero-meta .k { font-size: 11px; margin-bottom: 0; }
       .contact-card { padding: 32px 20px 24px; }
       .contact-form .row { grid-template-columns: 1fr; }
       .k-steps { grid-template-columns: 1fr; }
@@ -2026,7 +2038,7 @@
          room inside the clip, the negative margin takes that space back */
       height: 1.4em;
       padding-top: 0.2em;
-      margin: -0.2em 0 0 -0.06em;
+      margin: -0.2em 0 0 -0.2em;
     }
     .hero-line {
       display: block;
@@ -2037,7 +2049,7 @@
     .hero-cycle-word {
       display: inline-block;
       position: absolute;
-      left: 0.06em;
+      left: 0.2em;
       font-style: italic;
       color: var(--accent);
       /* start off-screen below */
@@ -2709,47 +2721,73 @@
     <div class="section-head">
       <div>
         <div class="section-label reveal">Voor wie</div>
-        <h2 class="section-title reveal">Waardevol voor <em>iedereen</em><br>die betaalt.</h2>
+        <h2 class="section-title reveal">Van één toonbank<br><em>tot meerdere zaken.</em></h2>
       </div>
       <p class="section-desc reveal">
-        Drie groepen, één digitale bon. Kies de rol die past — de waarde van Bill-e schaalt met je mee.
+        Een winkel met één kassa merkt andere dingen dan een druk café of
+        een ondernemer met een paar zaken. Dit levert Bill-e je op.
       </p>
     </div>
 
-    <div class="who-grid">
-      <div class="who-grid-track" id="who-grid-track">
-      <div class="who-card reveal" data-card="consument">
-        <div class="who-num">PROFIEL · <b>01</b></div>
-        <div class="who-title">Consumenten</div>
-        <div class="who-desc">Je bon direct op je telefoon, met alle artikelen en BTW. Nooit meer bonnetjes bewaren: handig voor garantie en retour.</div>
-        <div class="who-foot">
-          <span class="tag">Garantie</span>
-          <span class="tag">Retour</span>
-        </div>
+    <div class="who-list reveal">
+      <div>
+        <h3>Je hebt een winkel</h3>
+        <p>Bij een fiets, een ring of een wasmachine is de bon jaren later nog nodig. Nu staat hij op de telefoon van je klant, en zoek jij hem in een paar tellen terug.</p>
       </div>
-      <div class="who-card reveal" data-card="zzp">
-        <div class="who-num">PROFIEL · <b>02</b></div>
-        <div class="who-title">ZZP'ers</div>
-        <div class="who-desc">Elke zakelijke bon met artikelen en BTW, als PDF voor je administratie. Export en BTW-overzichten komen eraan.</div>
-        <div class="who-foot">
-          <span class="tag">BTW</span>
-          <span class="tag">PDF</span>
-          <span class="tag">Export · binnenkort</span>
-        </div>
+      <div>
+        <h3>Je hebt een horecazaak</h3>
+        <p>Op drukke uren wil je doorwerken, geen bonrol verwisselen. Je gast tikt bij de kassa en heeft de bon met btw. Handig voor wie zakelijk eet.</p>
       </div>
-      <div class="who-card reveal" data-card="mkb">
-        <div class="who-num">PROFIEL · <b>03</b></div>
-        <div class="who-title">MKB</div>
-        <div class="who-desc">Op de roadmap: koppelingen met Exact, Moneybird en e-Boekhouden.nl, en declaraties voor medewerkers. Minder administratie, meer overzicht.</div>
-        <div class="who-foot">
-          <span class="tag">Exact</span>
-          <span class="tag">Moneybird</span>
-          <span class="tag">e-Boekhouden.nl</span>
-          <span class="tag">Roadmap</span>
-        </div>
-      </div>
+      <div>
+        <h3>Je hebt meer kassa's of zaken</h3>
+        <p>Elke kassa krijgt een eigen kastje met een eigen tag. Alles komt samen in één login, waarin je zo van zaak wisselt.</p>
       </div>
     </div>
+
+    <div class="own">
+      <div class="reveal">
+        <h3>En jij ziet elke bon <em>terug.</em></h3>
+        <dl>
+          <div><dt>Een oude bon opzoeken</dt><dd>Op product, bedrag of bonnummer.</dd></div>
+          <div><dt>Klant te laat met tikken?</dt><dd>Zet de bon met één knop terug op de tag.</dd></div>
+          <div><dt>Omzet en drukste uren</dt><dd>Rechtstreeks uit je bonnen, zonder extra werk.</dd></div>
+          <div><dt>Je eigen uitstraling</dt><dd>Je logo, je kleuren en een eigen boodschap op de bon, zodra je eerste bonnen goed gelezen zijn.</dd></div>
+        </dl>
+        <a href="#contact" class="btn btn-primary">Vraag een gesprek aan →</a>
+      </div>
+      <div class="reveal">
+        <div class="bh" role="img" aria-label="Voorbeeld van je beheerpagina: het aantal bonnen en de omzet van vandaag en deze week, de laatste bonnen met de knop Zet terug op de tag, en de drukste uren">
+          <div class="bh-top">
+            <span class="bh-wm">Bill-<i>e</i><small>beheer</small></span>
+            <span class="bh-shop">Winkel Centrum <svg width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg></span>
+          </div>
+          <div class="bh-body">
+            <div class="bh-row">
+              <div class="bh-box"><div class="bh-k">Vandaag</div><div class="bh-v">46 bonnen</div><div class="bh-k">€ 1.182,40 omzet</div></div>
+              <div class="bh-box"><div class="bh-k">Deze week</div><div class="bh-v">213 bonnen</div><div class="bh-k">€ 5.467,15 omzet</div></div>
+            </div>
+            <div class="bh-box">
+              <div class="bh-k">Recente bonnen</div>
+              <div class="bh-line"><span>€ 24,95<small>14:32 · 2 artikelen</small></span><span class="bh-btn">Zet terug op de tag</span></div>
+              <div class="bh-line"><span>14:26<small>1 artikel</small></span><span class="amt">€ 12,50</span></div>
+              <div class="bh-line"><span>14:11<small>4 artikelen</small></span><span class="amt">€ 61,80</span></div>
+            </div>
+            <div class="bh-box">
+              <div class="bh-k">Drukste uren</div>
+              <div class="bh-bars"><i style="--h:18"></i><i style="--h:30"></i><i style="--h:52"></i><i style="--h:78"></i><i class="max" style="--h:100"></i><i style="--h:84"></i><i style="--h:60"></i><i style="--h:66"></i><i style="--h:72"></i><i style="--h:44"></i></div>
+              <div class="bh-hours"><span>9 uur</span><span>18 uur</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="bh-note">Je beheerpagina, met voorbeeldcijfers.</p>
+      </div>
+    </div>
+
+    <p class="own-client reveal">
+      En je klant? Die heeft alle artikelen, bedragen en btw op z'n telefoon:
+      handig voor garantie, retour en de administratie.
+      <a href="/bonnetjes-bewaren">Meer over bonnen bewaren</a>
+    </p>
   </section>
 
   <!-- ─── OVER ─── -->

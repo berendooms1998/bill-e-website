@@ -164,14 +164,14 @@
       --warm: #C84A2A;           /* coral — used sparingly */
     }
 
-    html { scroll-behavior: smooth; background: var(--bg); overflow-x: hidden; }
+    html { scroll-behavior: smooth; background: var(--bg); scroll-padding-top: 84px; overflow-x: hidden; overflow-x: clip; }
 
     body {
       font-family: 'Geist', system-ui, sans-serif;
       background: var(--bg);
       color: var(--ink);
       font-weight: 400;
-      overflow-x: hidden;
+      overflow-x: clip;   /* clip, not hidden: hidden here stops the menu from sticking */
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -299,8 +299,8 @@
       row-gap: 48px;
       align-items: start;
     }
-    .hero-text    { grid-area: text;    align-self: end; }
-    .receipt-stage{ grid-area: receipt; align-self: center; }
+    .hero-text    { grid-area: text;    align-self: end; min-width: 0; }
+    .receipt-stage{ grid-area: receipt; align-self: center; min-width: 0; }
     .hero-meta    { grid-area: meta;    align-self: start; }
 
     .eyebrow {
@@ -576,45 +576,6 @@
     }
     .stamp b { font-family: 'Newsreader', serif; font-size: 14px; font-style: italic; letter-spacing: 0; text-transform: none; font-weight: 400; display:block; margin: 2px 0; }
 
-    /* ─────────────── STATS BAND ─────────────── */
-    .band {
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      background: var(--paper);
-    }
-    .band-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 28px 40px;
-      display: grid;
-      grid-template-columns: 1.2fr repeat(3, 1fr);
-      gap: 40px;
-      align-items: center;
-    }
-    .band-lede {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 18px;
-      line-height: 1.35;
-      color: var(--ink-2);
-      letter-spacing: -0.01em;
-    }
-    .band-stat .num {
-      font-family: 'Newsreader', serif;
-      font-size: 40px;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      line-height: 1;
-    }
-    .band-stat .lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
     /* ─────────────── SECTION ─────────────── */
     section {
       padding: 120px 40px;
@@ -663,42 +624,6 @@
       align-self: end;
     }
 
-    /* ─────────────── PHASES ─────────────── */
-    .phases { display: grid; gap: 28px; }
-
-    .phase {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .phase-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 28px;
-      border-bottom: 1px solid var(--rule);
-      gap: 16px;
-      background: color-mix(in oklab, var(--paper) 60%, var(--bg));
-    }
-    .phase-left { display: flex; align-items: center; gap: 18px; }
-
-    .phase-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-    }
-    .phase-num b { color: var(--ink); font-weight: 500; }
-
-    .phase-title {
-      font-family: 'Newsreader', serif;
-      font-size: 22px;
-      letter-spacing: -0.015em;
-    }
-
     .pill {
       display: inline-flex;
       align-items: center;
@@ -726,61 +651,6 @@
       border: 1px solid var(--rule-strong);
     }
 
-    .phase-body {
-      display: grid;
-      grid-template-columns: 3fr 2fr;
-    }
-    .phase-steps {
-      padding: 36px 32px;
-      display: grid;
-      gap: 30px;
-      border-right: 1px solid var(--rule);
-      position: relative;
-    }
-    .phase-step {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 18px;
-      align-items: flex-start;
-    }
-    .step-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      padding-top: 4px;
-      border-top: 1px solid var(--ink);
-      display: inline-block;
-      width: 40px;
-    }
-    .step-num b { color: var(--ink); font-weight: 500; }
-    .step-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.005em; }
-    .step-desc { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); font-weight: 400; }
-
-    .phase-detail {
-      padding: 36px 32px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      position: relative;
-    }
-    .phase-detail::before {
-      content: '';
-      position: absolute;
-      top: 24px; bottom: 24px; left: 0;
-      width: 1px;
-      background:
-        repeating-linear-gradient(to bottom, var(--rule-strong) 0 4px, transparent 4px 8px);
-    }
-    .phase-detail-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
     .phase-note {
       font-family: 'Newsreader', serif;
       font-style: italic;
@@ -795,26 +665,6 @@
       color: var(--signal-ink);
       padding: 0 4px;
     }
-    .phase-foot {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--ink-2);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .phase-foot .d {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--signal);
-      box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 70%, transparent);
-      animation: pulse 2.2s infinite;
-    }
-    .phase[data-status="future"] .phase-foot .d {
-      background: var(--muted);
-      animation: none;
-    }
-
     /* ─────────────── AUDIENCE ─────────────── */
     .who { border-top: 1px solid var(--rule); }
     .who-grid {
@@ -976,23 +826,57 @@
     .contact-form { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
     .contact-form label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--ink-2);
     }
-    .contact-form input {
+    .contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact-form .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .contact-form input,
+    .contact-form select {
       padding: 14px 16px;
       border: 1px solid var(--rule-strong);
       background: var(--paper);
       border-radius: 2px;
       font-family: 'Geist', sans-serif;
-      font-size: 15px;
+      font-size: 16px;   /* below 16px an iPhone zooms in on the field */
       color: var(--ink);
-      outline: none;
+      width: 100%;
+      min-width: 0;
       transition: border-color .2s;
     }
-    .contact-form input:focus { border-color: var(--ink); }
+    .contact-form select {
+      -webkit-appearance: none; appearance: none;
+      padding-right: 40px;
+      background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230E1116' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center / 12px 8px;
+    }
+    .contact-form input::placeholder { color: var(--muted); opacity: 1; }
+    .contact-form input:focus-visible,
+    .contact-form select:focus-visible,
+    .contact-form button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .contact-form button:disabled { opacity: .6; cursor: default; }
+    .form-hint { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+    .form-error {
+      padding: 12px 14px;
+      border: 1px solid var(--warm);
+      border-radius: 2px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .form-error a, .form-done a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .form-done { outline: none; }
+    .form-done h3 {
+      font-family: 'Newsreader', serif;
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .form-done p { font-size: 15.5px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+    .form-done p + p { margin-top: 10px; }
     .contact-form button {
       margin-top: 6px;
       padding: 14px 22px;
@@ -1006,7 +890,7 @@
       cursor: pointer;
       transition: background .2s, color .2s;
     }
-    .contact-form button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .contact-form button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
     .contact-note {
       margin-top: 14px;
       font-family: 'JetBrains Mono', monospace;
@@ -1175,6 +1059,7 @@
       border: 1px solid var(--rule);
       border-radius: 6px;
       overflow: hidden;
+      overflow: clip;   /* clip keeps the sticky caption working on phones */
     }
     .dm-bar {
       display: flex;
@@ -1214,7 +1099,7 @@
     .dm-steps li.on span { background: var(--signal); color: var(--signal-ink); }
     .dm-steps li.done { color: var(--ink-2); }
     .dm-steps li.done span { background: var(--accent); color: #fff; }
-    .dm-actions { display: flex; gap: 8px; }
+    .dm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .dm-link {
       font: 500 13px 'Geist', system-ui, sans-serif;
       color: var(--ink);
@@ -1222,6 +1107,7 @@
       border: 1px solid var(--rule-strong);
       border-radius: 999px;
       padding: 8px 14px;
+      white-space: nowrap;
       cursor: pointer;
       transition: border-color .2s, background .2s;
     }
@@ -1346,7 +1232,7 @@
       padding: 10px 12px;
     }
     .pos-lines {
-      min-height: 76px;
+      min-height: 96px;   /* five lines, so the pay button stays put */
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
     }
@@ -1622,13 +1508,15 @@
     }
 
     .dm-caption {
+      position: sticky; top: 74px; z-index: 5;   /* stays under the menu during the demo */
       display: flex;
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      min-height: 76px;
+      min-height: 80px;
       padding: 16px 24px;
-      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
       font-size: 15px;
       line-height: 1.5;
       color: var(--ink-2);
@@ -1643,6 +1531,35 @@
     .dm-caption-text { flex: 1 1 320px; }
     .dm-caption b { font-weight: 500; color: var(--ink); }
     .dm-cta { padding: 11px 18px; font-size: 14px; }
+    .dm-phone, .dm-unit { scroll-margin: 166px 0 12px; }
+    .dm-foot { display: none; }
+    .dm-taphint {
+      position: absolute;
+      z-index: 3;
+      transform: translate(-50%, -100%);
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .dm-taphint::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 100%;
+      margin: -1px 0 0 -5px;
+      border: 5px solid transparent;
+      border-top-color: var(--ink);
+    }
+    .dm[data-state="tap"] .dm-taphint { opacity: 1; }
+    .dm[data-state="tap"] .dm-unit-scene { cursor: pointer; }
+    .dm .tag3d::after { border-color: var(--accent); }
 
     /* ─────────────── HET KASTJE ─────────────── */
     .kastje { border-top: 1px solid var(--rule); }
@@ -1974,13 +1891,8 @@
         gap: 48px;
       }
       .receipt-stage { justify-content: flex-start; }
-      .band-inner { grid-template-columns: 1fr 1fr; padding: 22px 24px; gap: 24px; }
-      .band-lede { grid-column: 1 / -1; }
       section { padding: 72px 24px; }
       .section-head { grid-template-columns: 1fr; gap: 20px; }
-      .phase-body { grid-template-columns: 1fr; }
-      .phase-steps { border-right: none; border-bottom: 1px solid var(--rule); }
-      .phase-detail::before { display: none; }
       .who-grid-track { grid-template-columns: 1fr; }
       .contact-inner { grid-template-columns: 1fr; gap: 40px; padding: 72px 24px; }
       nav.top { padding: 14px 20px; }
@@ -1996,6 +1908,58 @@
       .hero-unit { margin: 14px 70px 0 0; }
       .hero-unit .unit { --mm: 2.1px; }
 
+      .k-grid { grid-template-columns: 1fr; gap: 32px; }
+      .k-visual { min-height: 340px; }
+      .k-visual .scene3d { transform: translateX(-24px); }
+      .k-visual .unit { --mm: 2.3px; }
+      .k-steps { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .k-steps-label, .moments-label { margin-top: 56px; }
+
+      .w-panel { grid-template-columns: 1fr; }
+      .w-diagram { padding: 28px 16px; border-right: none; border-bottom: 1px solid var(--rule); }
+      .flow { grid-template-columns: minmax(0, 0.8fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); min-height: 170px; }
+      .fn { padding: 9px 8px; min-height: 54px; border-radius: 8px; }
+      .fn b { font-size: 12.5px; }
+      .fn small { font-size: 8px; letter-spacing: 0.04em; }
+      .w-info { padding: 28px 20px; }
+      .w-info dl > div { grid-template-columns: 1fr; gap: 4px; }
+      .moments { grid-template-columns: 1fr; }
+    }
+
+    /* demo, tablets and half-width windows: till on top, printer and box under it, phone beside them */
+    @media (max-width: 1220px) {
+      .dm-stage {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto;
+        grid-template-areas:
+          "pos     pos  phone"
+          "printer unit phone";
+        column-gap: 0;
+        row-gap: 28px;
+        padding: 28px 28px 32px;
+      }
+      .dm-phone { padding-left: 56px; }
+      .dm-printer, .dm-unit { align-self: end; }
+      .dm-unit .unit { --mm: 1.9px; }
+      .dm-unit-scene { padding: 0 66px 0 0; }
+      .printer { width: 160px; padding-top: 140px; }
+      .paper { left: 10px; right: 10px; }
+      .paper-inner { font-size: 8px; padding: 8px 7px 5px; }
+      .dm-wire-lbl { display: none; }
+    }
+    @media (max-width: 900px) {
+      .dm-caption { top: 62px; }
+      .dm-stage { padding: 24px 20px 28px; }
+      .dm-phone { padding-left: 36px; }
+      .dm-unit .unit { --mm: 1.6px; }
+      .dm-unit-scene { padding-right: 56px; }
+      .dm-node-label { font-size: 9px; letter-spacing: 0.06em; }
+      .dm-printer .dm-node-label { padding-right: 14px; }
+      .printer { width: 146px; }
+      .demo-phone { --ds: 0.58; }
+    }
+
+    /* demo, phones: everything below each other */
+    @media (max-width: 739px) {
       .dm-bar { padding: 12px 16px; }
       .dm-stage {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2017,30 +1981,28 @@
       .dm-steps li span { width: 18px; height: 18px; }
       .dm-link { padding: 7px 12px; font-size: 12.5px; }
       .dm-unit-scene { height: 120px; padding: 0 60px 0 0; }
+      .dm-phone { padding-left: 0; }
+      .dm-printer .dm-node-label { padding-right: 0; }
       .dm-node-label { font-size: 9px; letter-spacing: 0.08em; }
       .dm-unit .unit { --mm: 1.45px; }
       .demo-phone { --ds: 0.58; }
-      .dm-caption { padding: 14px 16px; font-size: 14px; }
-
-      .k-grid { grid-template-columns: 1fr; gap: 32px; }
-      .k-visual { min-height: 340px; }
-      .k-visual .scene3d { transform: translateX(-24px); }
-      .k-visual .unit { --mm: 2.3px; }
-      .k-steps { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-      .k-steps-label, .moments-label { margin-top: 56px; }
-
-      .w-panel { grid-template-columns: 1fr; }
-      .w-diagram { padding: 28px 16px; border-right: none; border-bottom: 1px solid var(--rule); }
-      .flow { grid-template-columns: minmax(0, 0.8fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); min-height: 170px; }
-      .fn { padding: 9px 8px; min-height: 54px; border-radius: 8px; }
-      .fn b { font-size: 12.5px; }
-      .fn small { font-size: 8px; letter-spacing: 0.04em; }
-      .w-info { padding: 28px 20px; }
-      .w-info dl > div { grid-template-columns: 1fr; gap: 4px; }
-      .moments { grid-template-columns: 1fr; }
+      .dm-caption {
+        top: 62px;
+        flex-wrap: nowrap;
+        min-height: 113px;   /* four lines: the till below never jumps */
+        padding: 14px 16px;
+        font-size: 14px;
+      }
+      .dm-caption-text { flex: 1; }
+      .dm-caption .dm-cta { display: none; }
+      .dm-foot { display: block; padding: 0 16px 24px; text-align: center; }
+      .dm-foot .dm-cta { min-height: 44px; }
+      .dm-phone, .dm-unit { scroll-margin-top: 190px; }
     }
 
     @media (max-width: 600px) {
+      .contact-card { padding: 32px 20px 24px; }
+      .contact-form .row { grid-template-columns: 1fr; }
       .k-steps { grid-template-columns: 1fr; }
       .k-specs > div { grid-template-columns: 96px 1fr; }
       .w-tab { font-size: 13px; padding: 9px 12px 9px 14px; }
@@ -2060,13 +2022,22 @@
       display: block;
       position: relative;
       overflow: hidden;
-      /* reserve height for one line of the display font */
-      height: 1.2em;
+      /* one line of the display font; the padding gives tall and slanted letters
+         room inside the clip, the negative margin takes that space back */
+      height: 1.4em;
+      padding-top: 0.2em;
+      margin: -0.2em 0 0 -0.06em;
+    }
+    .hero-line {
+      display: block;
+      font-size: 0.54em;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
     }
     .hero-cycle-word {
       display: inline-block;
       position: absolute;
-      left: 0;
+      left: 0.06em;
       font-style: italic;
       color: var(--accent);
       /* start off-screen below */
@@ -2122,7 +2093,6 @@
       .ticker-track { animation: none; }
       .nav-meta .pulse,
       .pill.live .d,
-      .phase-foot .d,
       .demo-pulse,
       .tag3d::after,
       .ps-ready .ps-nfc::after,
@@ -2272,7 +2242,7 @@
       <span>In pilotfase · Nederland</span>
     </div>
     <div class="nav-links">
-      <a href="#demo">Demo</a>
+      <a href="#dm">Demo</a>
       <a href="#het-kastje">Het kastje</a>
       <a href="#hoe-werkt-het">Hoe het werkt</a>
       <a href="/prijzen">Prijzen</a>
@@ -2293,10 +2263,11 @@
           Elke&nbsp;bon,<br>
           <span class="hero-cycle" id="hero-cycle">
             <span class="hero-cycle-word active" data-index="0">digitaal.</span>
-            <span class="hero-cycle-word" data-index="1">automatisch.</span>
-            <span class="hero-cycle-word" data-index="2">papierloos.</span>
-            <span class="hero-cycle-word" data-index="3">geregeld.</span>
+            <span class="hero-cycle-word" data-index="1" aria-hidden="true">automatisch.</span>
+            <span class="hero-cycle-word" data-index="2" aria-hidden="true">papierloos.</span>
+            <span class="hero-cycle-word" data-index="3" aria-hidden="true">geregeld.</span>
           </span>
+          <span class="hero-line">Zonder bonprinter.</span>
         </h1>
         <p class="hero-sub">
           Een klein Bill-e-kastje bij je kassa maakt van elke bon een
@@ -2306,7 +2277,7 @@
         </p>
         <div class="hero-cta">
           <a href="#contact" class="btn btn-primary">Word pilotpartner →</a>
-          <a href="#demo" class="btn btn-ghost">Probeer de demo</a>
+          <a href="#dm" class="btn btn-ghost">Probeer de demo</a>
         </div>
       </div>
 
@@ -2372,27 +2343,6 @@
     </div>
   </header>
 
-  <!-- ─── STATS BAND ─── -->
-  <div class="band">
-    <div class="band-inner">
-      <div class="band-lede">
-        Een bon hoort bij <em>jouw</em> betaling. Bill-e regelt de rest — automatisch.
-      </div>
-      <div class="band-stat">
-        <div class="num">01</div>
-        <div class="lbl">Tik · en je klant heeft de bon</div>
-      </div>
-      <div class="band-stat">
-        <div class="num">0%</div>
-        <div class="lbl">Papier · scannen · gedoe</div>
-      </div>
-      <div class="band-stat">
-        <div class="num">0</div>
-        <div class="lbl">Apps · accounts · e-mailadressen</div>
-      </div>
-    </div>
-  </div>
-
   <!-- ─── DEMO ─── -->
   <section class="demo" id="demo">
     <div class="section-head">
@@ -2418,8 +2368,14 @@
         <div class="dm-actions">
           <button class="dm-link" id="dm-paper" type="button" aria-pressed="false">+ Bonprinter erbij</button>
           <button class="dm-link" id="dm-auto" type="button">▶ Speel automatisch af</button>
-          <button class="dm-link hidden" id="dm-reset" type="button">↺ Opnieuw</button>
+          <button class="dm-link" id="dm-reset" type="button" disabled>↺ Opnieuw</button>
         </div>
+      </div>
+
+      <div class="dm-caption">
+        <span class="d" aria-hidden="true"></span>
+        <span class="dm-caption-text" id="dm-caption" aria-live="polite"></span>
+        <a href="#contact" class="btn btn-primary dm-cta hidden">Dit wil ik ook →</a>
       </div>
 
       <div class="dm-stage" id="dm-stage">
@@ -2435,6 +2391,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg>
           Bill-e
         </span>
+        <span class="dm-taphint" id="dm-taphint" aria-hidden="true">Tik hier</span>
 
         <!-- the till -->
         <div class="dm-node dm-pos">
@@ -2538,10 +2495,8 @@
         </div>
       </div>
 
-      <div class="dm-caption">
-        <span class="d" aria-hidden="true"></span>
-        <span class="dm-caption-text" id="dm-caption" aria-live="polite"></span>
-        <a href="#contact" class="btn btn-primary dm-cta hidden" id="dm-cta">Dit wil ik ook →</a>
+      <div class="dm-foot">
+        <a href="#contact" class="btn btn-primary dm-cta hidden">Dit wil ik ook →</a>
       </div>
     </div>
   </section>
@@ -2599,8 +2554,8 @@
     <div class="section-label k-steps-label reveal">Zo sluit je hem aan</div>
     <ol class="k-steps reveal">
       <li><b>Stekker erin</b><p>Het lampje knippert: het kastje is klaar om in te stellen.</p></li>
-      <li><b>Kies je WiFi</b><p>Met je telefoon, via het netwerk ‘Bill-e Setup’. Geen app nodig.</p></li>
-      <li><b>Tik de tag aan</b><p>Vul de naam en het adres van je zaak in. Het kastje is meteen van jou.</p></li>
+      <li><b>Kies je WiFi</b><p>Met je telefoon, via het netwerk ‘Bill-e Setup’. Vul ook je e-mailadres in. Geen app nodig.</p></li>
+      <li><b>Open de mail</b><p>Tik op de link van Bill-e en vul de gegevens van je zaak in. Daarna is het kastje aan je zaak gekoppeld.</p></li>
       <li><b>Kassa instellen</b><p>Laat je kassa naar Bill-e printen in plaats van naar papier. Wij helpen je daar gewoon bij.</p></li>
       <li><b>Testbon</b><p>Reken één keer af. Zie je ‘Je bent live!’? Dan ben je klaar.</p></li>
     </ol>
@@ -2794,71 +2749,6 @@
         </div>
       </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ─── IN DRIE STAPPEN ─── -->
-  <section class="how" id="in-drie-stappen">
-    <div class="section-head">
-      <div>
-        <div class="section-label reveal">Bij elke bon</div>
-        <h2 class="section-title reveal">Drie stappen,<br><em>geen papier.</em></h2>
-      </div>
-      <p class="section-desc reveal">
-        Voor je klant verandert er bijna niets: afrekenen zoals altijd, één tik
-        op de tag, en de bon staat op de telefoon. Dit gebeurt er bij elke bon.
-      </p>
-    </div>
-
-    <div class="phases">
-
-      <div class="phase reveal" data-status="live">
-        <div class="phase-bar">
-          <div class="phase-left">
-            <div class="phase-num">IN <b>3</b> STAPPEN</div>
-            <div class="phase-title">De bon wordt digitaal</div>
-          </div>
-          <div class="pill live"><span class="d"></span> Werkt nu</div>
-        </div>
-        <div class="phase-body">
-          <div class="phase-steps">
-            <div class="phase-step">
-              <span class="step-num">STAP <b>01</b></span>
-              <div>
-                <div class="step-title">Klant betaalt bij de kassa</div>
-                <div class="step-desc">De klant betaalt zoals gewoonlijk. Er verandert niets aan het betaalproces, alleen komt de bon niet meer uit een printer.</div>
-              </div>
-            </div>
-            <div class="phase-step">
-              <span class="step-num">STAP <b>02</b></span>
-              <div>
-                <div class="step-title">Bill-e legt de bon vast</div>
-                <div class="step-desc">Op het moment van afdrukken legt Bill-e alle artikelen, bedragen en BTW vast en slaat dit veilig op in de cloud.</div>
-              </div>
-            </div>
-            <div class="phase-step">
-              <span class="step-num">STAP <b>03</b></span>
-              <div>
-                <div class="step-title">Klant opent de digitale bon</div>
-                <div class="step-desc">Via een unieke link ziet de klant direct zijn volledige digitale bon. Geen app, geen account nodig.</div>
-              </div>
-            </div>
-          </div>
-          <div class="phase-detail">
-            <div>
-              <div class="phase-detail-label">Stand van zaken</div>
-              <p class="phase-note">
-                <span class="key">In pilotfase.</span> De eerste pilot draait. We zoeken een handvol winkels en horecazaken die als eerste meedoen.
-              </p>
-            </div>
-            <div class="phase-foot">
-              <span class="d"></span>
-              <span>PILOT · ACTIEF · ’26</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -3063,14 +2953,45 @@
         </p>
       </div>
 
-      <form class="contact-card reveal" action="https://formspree.io/f/xpqnpjal" method="POST">
-        <div class="contact-form">
-          <label for="email">E-mailadres</label>
-          <input id="email" type="email" name="email" placeholder="jouw@emailadres.nl" required />
-          <label for="org" style="margin-top:6px;">Organisatie <span style="text-transform:none;letter-spacing:0;">(optioneel)</span></label>
-          <input id="org" type="text" name="organisation" placeholder="Bedrijf of rol" />
-          <button type="submit">Aanmelden →</button>
-          <p class="form-privacy">We gebruiken je e-mailadres alleen voor updates over Bill-e — geen spam, geen doorverkoop. Uitschrijven kan altijd. <a href="/privacy">Privacybeleid</a></p>
+      <form class="contact-card reveal" id="contact-form" action="https://formspree.io/f/xpqnpjal" method="POST">
+        <div class="contact-form" id="contact-fields">
+          <p class="form-hint">Alleen je e-mailadres is verplicht. Met de rest kunnen we je meteen gerichter antwoorden.</p>
+          <div class="field">
+            <label for="email">E-mailadres</label>
+            <input id="email" type="email" name="email" autocomplete="email" placeholder="naam@jouwzaak.nl" required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="naam">Je naam</label>
+              <input id="naam" type="text" name="naam" autocomplete="name" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="tel">Telefoon</label>
+              <input id="tel" type="tel" name="telefoon" autocomplete="tel" maxlength="40" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="org">Je zaak</label>
+            <input id="org" type="text" name="organisation" autocomplete="organization" maxlength="160" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="kassa">Welke kassa?</label>
+              <input id="kassa" type="text" name="kassa" placeholder="Merk of programma" maxlength="160" />
+            </div>
+            <div class="field">
+              <label for="aantal">Hoeveel kassa's?</label>
+              <select id="aantal" name="aantal_kassas">
+                <option value="">Kies</option>
+                <option>1</option>
+                <option>2 tot 5</option>
+                <option>6 of meer</option>
+              </select>
+            </div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" id="form-send">Vraag een gesprek aan →</button>
+          <p class="form-privacy">We gebruiken je gegevens alleen om contact met je op te nemen over Bill-e. Geen spam, geen doorverkoop. <a href="/privacy">Privacybeleid</a></p>
         </div>
       </form>
     </div>
@@ -3226,7 +3147,7 @@
         order.set(name, Math.min(9, (order.get(name) || 0) + 1));
         renderPos(name);
         caption('order');
-        $('dm-reset').classList.remove('hidden');
+        $('dm-reset').disabled = false;
         if (!auto) track('demo_add_item', { item: name });
       }
 
@@ -3241,7 +3162,18 @@
         });
         grid.querySelectorAll('button').forEach(b => { b.disabled = s !== 'order'; });
         tag.disabled = s !== 'tap';
-        $('dm-cta').classList.toggle('hidden', s !== 'done');
+        dm.querySelectorAll('.dm-cta').forEach(a => a.classList.toggle('hidden', s !== 'done'));
+      }
+
+      // on narrow screens the parts sit below each other: bring the next one into view,
+      // below the menu and the sticky caption (scroll-margin-top in the CSS)
+      function intoView(el) {
+        const r = el.getBoundingClientRect();
+        const top = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        if (r.top < top || r.bottom > window.innerHeight) {
+          const stacked = window.matchMedia('(max-width: 739px)').matches;
+          el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: stacked ? 'start' : 'nearest' });
+        }
       }
 
       function phoneScreen(which) {
@@ -3333,6 +3265,9 @@
           $(lbl).style.left = m.x + 'px';
           $(lbl).style.top = m.y + 'px';
         });
+        const tg = box(tag);
+        $('dm-taphint').style.left = tg.cx + 'px';
+        $('dm-taphint').style.top = (tg.t - 10) + 'px';
       }
       let raf = 0;
       const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawWires); };
@@ -3395,6 +3330,8 @@
         setState('tap');
         caption('tap');
         phoneScreen('ready');
+        redraw();
+        intoView(unit.closest('.dm-node'));
         busy = false;
       }
 
@@ -3405,11 +3342,7 @@
         if (!auto) track('demo_tap');
         tag.classList.remove('hit'); void tag.offsetWidth; tag.classList.add('hit');
         phone.classList.remove('tapped'); void phone.offsetWidth; phone.classList.add('tapped');
-        // on narrow screens the phone sits below — bring it into view
-        const r = phone.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > window.innerHeight) {
-          phone.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-        }
+        intoView(phone.closest('.dm-node'));
         await packet('w-down');
         if (my !== run) return;
         phoneScreen('loading');
@@ -3434,7 +3367,7 @@
         setState('order');
         renderPos();
         caption('start');
-        $('dm-reset').classList.add('hidden');
+        $('dm-reset').disabled = true;
         $('dm-auto').disabled = false;
         $('pos-clock').textContent = two(new Date().getHours()) + ':' + two(new Date().getMinutes());
       }
@@ -3482,7 +3415,7 @@
       });
 
       pay.addEventListener('click', checkout);
-      tag.addEventListener('click', tap);
+      unit.closest('.dm-unit-scene').addEventListener('click', tap);   // the tag, plus some room around it
       phone.addEventListener('click', tap);
       $('dm-reset').addEventListener('click', reset);
       $('dm-auto').addEventListener('click', autoplay);
@@ -3516,15 +3449,77 @@
       });
     })();
 
-    // ─── Lead tracking: contact form submit ─────────────────────────
-    const leadForm = document.querySelector('form.contact-card');
-    if (leadForm) {
-      leadForm.addEventListener('submit', () => {
+    // ─── Contact form: send in place ────────────────────────────────
+    // Without JavaScript the form still posts to Formspree the normal way.
+    (function () {
+      const form = document.getElementById('contact-form');
+      if (!form || !window.fetch || !window.FormData) return;
+      const send = document.getElementById('form-send');
+      const error = document.getElementById('form-error');
+      const label = send.textContent;
+      const lead = () => {
         if (typeof gtag === 'function') {
           gtag('event', 'generate_lead', { form: 'contact', transport_type: 'beacon' });
         }
+      };
+
+      function fail(text) {
+        error.textContent = text + ' Je gegevens staan er nog. Probeer het opnieuw, of mail naar ';
+        const a = document.createElement('a');
+        a.href = 'mailto:berend@bill-e.com';
+        a.textContent = 'berend@bill-e.com';
+        error.append(a, '.');
+        error.hidden = false;
+        send.disabled = false;
+        send.textContent = label;
+      }
+
+      function done(email) {
+        const box = document.createElement('div');
+        box.className = 'form-done';
+        box.tabIndex = -1;
+        const h = document.createElement('h3');
+        h.textContent = 'Bedankt, je aanvraag is binnen.';
+        const p = document.createElement('p');
+        p.textContent = 'Berend, de oprichter van Bill-e, neemt persoonlijk contact met je op via ' + email + '.';
+        const q = document.createElement('p');
+        const a = document.createElement('a');
+        a.href = 'mailto:berend@bill-e.com';
+        a.textContent = 'berend@bill-e.com';
+        q.append('Klopt dat adres niet, of wil je nog iets kwijt? Mail naar ', a, '.');
+        box.append(h, p, q);
+        document.getElementById('contact-fields').replaceWith(box);
+        box.focus({ preventScroll: true });
+        const r = form.getBoundingClientRect();
+        if (r.top < 90 || r.top > window.innerHeight * 0.7) form.scrollIntoView({ block: 'center' });
+      }
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (send.disabled) return;
+        const data = new FormData(form);
+        send.disabled = true;
+        send.textContent = 'Versturen…';
+        error.hidden = true;
+        const stop = new AbortController();
+        const timer = setTimeout(() => stop.abort(), 20000);
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: stop.signal,
+          });
+          if (res.ok) { lead(); done(data.get('email')); return; }
+          // Formspree wants its own "I am not a robot" page: go there the normal way
+          if (res.status === 403) { lead(); form.submit(); return; }
+          fail(res.status === 422 || res.status === 400
+            ? 'Het versturen is niet gelukt. Controleer je e-mailadres.'
+            : 'Het versturen is niet gelukt.');
+        } catch (err) {
+          fail(navigator.onLine === false ? 'Je hebt geen internetverbinding.' : 'Het versturen is niet gelukt.');
+        } finally {
+          clearTimeout(timer);
+        }
       });
-    }
+    })();
 
     // ─── Hero word cycler ─────────────────────────────────────────
     (function() {

@@ -284,7 +284,7 @@
 
     /* ─────────────── HERO ─────────────── */
     .hero {
-      padding: 88px 40px 120px;
+      padding: 72px 40px 80px;
       position: relative;
     }
     .hero-grid {
@@ -578,7 +578,7 @@
 
     /* ─────────────── SECTION ─────────────── */
     section {
-      padding: 120px 40px;
+      padding: 80px 40px;
       max-width: 1280px;
       margin: 0 auto;
     }
@@ -588,8 +588,9 @@
       grid-template-columns: 1fr 1fr;
       gap: 64px;
       align-items: end;
-      margin-bottom: 64px;
+      margin-bottom: 44px;
     }
+    .section-head:last-child { margin-bottom: 0; }
 
     .section-label {
       font-family: 'JetBrains Mono', monospace;
@@ -651,20 +652,6 @@
       border: 1px solid var(--rule-strong);
     }
 
-    .phase-note {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 19px;
-      line-height: 1.4;
-      color: var(--ink);
-      letter-spacing: -0.005em;
-    }
-    .phase-note .key {
-      font-style: normal;
-      background: var(--signal);
-      color: var(--signal-ink);
-      padding: 0 4px;
-    }
     /* ─────────────── AUDIENCE ─────────────── */
     .who { border-top: 1px solid var(--rule); }
     .who-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
@@ -679,7 +666,7 @@
     }
     .who-list p { font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
 
-    .own { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: center; margin-top: 96px; }
+    .own { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: center; margin-top: 64px; }
     .own > div { min-width: 0; }
     .own h3 {
       font-family: 'Newsreader', serif;
@@ -693,7 +680,7 @@
     .own dl > div { padding: 14px 0; border-top: 1px solid var(--rule); }
     .own dt { font-size: 15.5px; font-weight: 500; color: var(--ink); }
     .own dd { margin-top: 3px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
-    .own-client { margin-top: 56px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+    .own-client { margin-top: 40px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
     .own-client a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
     /* the merchant's own page (receipt.bill-e.com/beheer), with example figures */
@@ -795,7 +782,7 @@
     .contact-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 120px 40px;
+      padding: 80px 40px;
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       gap: 80px;
@@ -1050,6 +1037,22 @@
     .hidden { display: none !important; }
 
     .demo { border-top: 1px solid var(--rule); }
+    .film { position: relative; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--bg); }
+    .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .film-play {
+      position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; background: none;
+      display: block; padding: 0;
+    }
+    .film-play .btn { position: absolute; left: 5.8%; top: 72%; display: inline-flex; align-items: center; gap: 10px; }
+    .film-play:hover .btn { background: var(--accent); }
+    .film-play[hidden] { display: none; }
+    @media (max-width: 600px) { .film-play .btn { padding: 11px 16px; font-size: 14px; } }
+    .film-play:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
+    .film-try { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-top: 24px; }
+    .film-try[hidden] { display: none; }
+    .film-try p { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+    .dm[hidden] { display: none; }
+    .dm { margin-top: 28px; }
     .dm {
       background: var(--paper);
       border: 1px solid var(--rule);
@@ -1660,30 +1663,6 @@
     }
     .k-specs .v a { color: var(--accent); border-bottom: 1px solid var(--rule-strong); }
 
-    .k-steps-label { margin-top: 72px; }
-    .k-steps {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
-      counter-reset: kstep;
-    }
-    .k-steps li {
-      counter-increment: kstep;
-      border-top: 1px solid var(--ink);
-      padding-top: 14px;
-    }
-    .k-steps li::before {
-      content: '0' counter(kstep);
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .k-steps b { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--ink); }
-    .k-steps p { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
 
     /* ─────────────── HOE HET WERKT (opstellingen) ─────────────── */
     .ways { border-top: 1px solid var(--rule); }
@@ -1782,53 +1761,12 @@
     }
     .w-info dd { font-size: 14px; line-height: 1.55; color: var(--ink); }
     .w-info .pill { align-self: flex-start; }
-    .pill.soon { background: var(--accent-soft); color: var(--accent); }
-    .w-note { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
 
-    .moments-label { margin-top: 72px; }
-    .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .moment {
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      background: var(--paper);
-      padding: 24px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .moment-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .moment h3 { font-family: 'Newsreader', serif; font-weight: 400; font-size: 23px; letter-spacing: -0.02em; }
-    .moment p { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 
     /* pilot call-out */
-    .m-cta {
-      margin-top: 28px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      background: var(--paper);
-      padding: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-    .m-cta-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .m-cta .phase-note { max-width: 640px; }
 
     /* ─────────────── OVER ─────────────── */
     .about { border-top: 1px solid var(--rule); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 80px;
-      align-items: start;
-    }
     .about-lede p {
       font-size: 16px;
       line-height: 1.7;
@@ -1843,6 +1781,8 @@
       letter-spacing: -0.01em;
       color: var(--ink);
     }
+    .about-sign a, .faq-more a { color: inherit; text-underline-offset: 3px; }
+    .faq-more { margin-top: 28px; font-size: 15px; line-height: 1.7; color: var(--ink-2); max-width: 640px; }
     .about-sign {
       font-family: 'Newsreader', serif;
       font-style: italic;
@@ -1850,34 +1790,10 @@
       color: var(--accent);
       margin-top: 6px;
     }
-    .about-facts > div {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 16px;
-      align-items: baseline;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .about-facts > div:first-child { border-top: 1px solid var(--rule); }
-    .about-facts .k {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .about-facts .v {
-      font-family: 'Newsreader', serif;
-      font-size: 20px;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-    .about-facts .v a { border-bottom: 1px solid var(--rule-strong); }
-    .about-facts .v a:hover { color: var(--accent); border-color: var(--accent); }
 
     /* ─────────────── RESPONSIVE ─────────────── */
     @media (max-width: 900px) {
-      .hero { padding: 56px 24px 72px; }
+      .hero { padding: 48px 24px 56px; }
       .hero-grid {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -1887,16 +1803,15 @@
         gap: 48px;
       }
       .receipt-stage { justify-content: flex-start; }
-      section { padding: 72px 24px; }
+      section { padding: 56px 24px; }
+      .section-head { margin-bottom: 36px; }
       .section-head { grid-template-columns: 1fr; gap: 20px; }
       .who-list { grid-template-columns: 1fr; gap: 32px; }
-      .own { grid-template-columns: 1fr; gap: 40px; margin-top: 64px; }
-      .contact-inner { grid-template-columns: 1fr; gap: 40px; padding: 72px 24px; }
+      .own { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 36px; padding: 56px 24px; }
       nav.top { padding: 14px 20px; }
       .nav-meta { display: none; }
       .nav-links { gap: 16px; }
-      .m-cta { flex-direction: column; align-items: flex-start; gap: 22px; }
-      .about-grid { grid-template-columns: 1fr; gap: 44px; }
 
       .hero-unit { margin: 48px 84px 0 0; }
 
@@ -1904,8 +1819,6 @@
       .k-visual { min-height: 340px; }
       .k-visual .scene3d { transform: translateX(-24px); }
       .k-visual .unit { --mm: 2.3px; }
-      .k-steps { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-      .k-steps-label, .moments-label { margin-top: 56px; }
 
       .w-panel { grid-template-columns: 1fr; }
       .w-diagram { padding: 28px 16px; border-right: none; border-bottom: 1px solid var(--rule); }
@@ -1915,7 +1828,6 @@
       .fn small { font-size: 8px; letter-spacing: 0.04em; }
       .w-info { padding: 28px 20px; }
       .w-info dl > div { grid-template-columns: 1fr; gap: 4px; }
-      .moments { grid-template-columns: 1fr; }
     }
 
     /* demo, tablets and half-width windows: till on top, printer and box under it, phone beside them */
@@ -1993,7 +1905,9 @@
     }
 
     @media (max-width: 600px) {
-      .hero { padding: 48px 24px 56px; }
+      .hero { padding: 40px 24px 40px; }
+      section, .contact-inner { padding: 48px 24px; }
+      .section-head { margin-bottom: 28px; }
       .hero-cta { flex-wrap: wrap; gap: 10px; }
       .bh-top { padding: 12px 14px; }
       .bh-body { padding: 14px; gap: 10px; }
@@ -2015,7 +1929,6 @@
       .hero-meta .k { font-size: 11px; margin-bottom: 0; }
       .contact-card { padding: 32px 20px 24px; }
       .contact-form .row { grid-template-columns: 1fr; }
-      .k-steps { grid-template-columns: 1fr; }
       .k-specs > div { grid-template-columns: 96px 1fr; }
       .w-tab { font-size: 13px; padding: 9px 12px 9px 14px; }
     }
@@ -2118,123 +2031,94 @@
 
   <!-- Structured data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.bill-e.com/#organization",
-        "name": "Bill-e",
-        "url": "https://www.bill-e.com/",
-        "email": "berend@bill-e.com",
-        "founder": { "@type": "Person", "name": "Berend Ooms" },
-        "description": "Bill-e levert digitale kassabonnen voor winkels en horeca. De Bill-e-unit neemt de plek van de bonprinter in; de klant opent de volledige bon met één tik op een NFC-tag, zonder papier, scannen of app.",
-        "foundingDate": "2026",
-        "areaServed": "NL",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Apeldoorn",
-          "addressCountry": "NL"
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.bill-e.com/#organization",
+      "name": "Bill-e",
+      "url": "https://www.bill-e.com/",
+      "email": "berend@bill-e.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Berend Ooms"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.bill-e.com/#website",
-        "url": "https://www.bill-e.com/",
-        "name": "Bill-e",
-        "inLanguage": "nl-NL",
-        "publisher": { "@id": "https://www.bill-e.com/#organization" }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.bill-e.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Wat is een digitale kassabon?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Een digitale kassabon is een elektronisch aankoopbewijs met dezelfde gegevens als een papieren bon: alle artikelen, bedragen, BTW en de datum. Bij Bill-e wordt de bon op het moment van afdrukken bij de kassa digitaal vastgelegd en open je hem direct via een unieke link — zonder papier en zonder scannen."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Heb ik een app nodig voor mijn digitale bon?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nee. Je digitale bon opent gewoon in de browser van je telefoon, via een unieke link of een tap op de NFC-tag bij de kassa. Geen app downloaden, geen account aanmaken. Wil je al je bonnen op één plek bewaren? Daarvoor komt binnenkort de Bill-e app."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Wat is het voordeel van de Bill-e app?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "De Bill-e app komt binnenkort. Zonder app is elke bon een losse link, foto of PDF die je zelf moet bewaren — en later dus ook zelf moet terugzoeken. In de Bill-e app staan al je bonnen bij elkaar: overzichtelijk per datum en per zaak, met alle artikelen, bedragen en BTW. Zo heb je je aankoopbewijs voor de garantie altijd binnen handbereik en zie je precies wat je waar uitgeeft."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Hoe lang moet ik bonnetjes bewaren voor de Belastingdienst?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ondernemers (ZZP en MKB) zijn verplicht hun administratie — inclusief bonnetjes — zeven jaar te bewaren. Digitale bonnen tellen daarbij gewoon mee, zolang ze volledig en leesbaar zijn. Bill-e legt artikelen, bedragen en BTW automatisch vast. Als consument is het slim om een bon te bewaren zolang de garantie op het product loopt."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Hoe digitaliseer ik als ondernemer mijn kassabonnen?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Met Bill-e hoef je je huidige systemen daarvoor vrijwel niet aan te passen. Je kassa en afrekenproces blijven precies zoals ze zijn: je kassa print naar Bill-e in plaats van naar je bonprinter, en Bill-e maakt van elke bon automatisch een digitale versie. Geen nieuwe kassasoftware, geen extra handelingen voor je personeel, en je klant opent de bon zonder app."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Werkt Bill-e met mijn kassasysteem?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Meestal wel, en je hoeft je kassa of kassasoftware er niet voor te vervangen. Bill-e komt bij je op het netwerk als bonprinter. Print je kassa naar een bonprinter op het netwerk, zoals veel kassa's in horeca en retail? Dan werkt het nu. Voor iPad- en cloudkassa's die zelf een Epson-printer zoeken (zoals Lightspeed, Square en SumUp) is de ondersteuning gebouwd; die testen we nu per kassa."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Kan ik mijn bonprinter wegdoen?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Ja, dat is precies het idee. Bill-e neemt de plek van je bonprinter in: je kassa print naar Bill-e en je klant krijgt de bon op z'n telefoon. Geen papier en geen bonrollen meer. Wil je toch papier erbij houden, of eerst een tijdje beide laten draaien? Dan zet je Bill-e náást je bonprinter." }
-          },
-          {
-            "@type": "Question",
-            "name": "Wat gebeurt er als het internet even wegvalt?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Dan raak je geen bon kwijt. De Bill-e-unit bewaart elke bon en stuurt hem door zodra de verbinding terug is. Wil je klant de bon dan nog? Je zet hem vanuit je beheerpagina terug op de tag." }
-          },
-          {
-            "@type": "Question",
-            "name": "Wat kost Bill-e?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "De Bill-e-unit krijg je in bruikleen: je koopt niets. Je betaalt een vast basisbedrag per maand per kassa plus een klein bedrag per bon. Er zit geen limiet op het aantal bonnen. We maken de prijs nu op maat voor onze pilotlocaties: neem contact op en vertel welk kassasysteem en hoeveel kassa's je hebt. Voor de klant is het altijd gratis: geen app, geen account. Op de prijzen-pagina staat een rekenhulp die laat zien wat je papieren bonrollen nu kosten."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Werkt Bill-e met boekhoudsoftware zoals Exact, Moneybird of e-Boekhouden.nl?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Koppelingen met Exact, Moneybird en e-Boekhouden.nl staan op de roadmap, zodat zakelijke aankopen met artikelen en BTW direct in je boekhouding staan."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Waar is Bill-e al actief?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Bill-e zit in de pilotfase. De eerste pilot draait: daar wordt elke kassabon automatisch digitaal vastgelegd. We zoeken nu een handvol winkels en horecazaken in Nederland die als eerste meedoen."
-            }
-          }
-        ]
+      "description": "Bill-e levert digitale kassabonnen voor winkels en horeca. De Bill-e-unit neemt de plek van de bonprinter in; de klant opent de volledige bon met één tik op een NFC-tag, zonder papier, scannen of app.",
+      "foundingDate": "2026",
+      "areaServed": "NL",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Apeldoorn",
+        "addressCountry": "NL"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.bill-e.com/#website",
+      "url": "https://www.bill-e.com/",
+      "name": "Bill-e",
+      "inLanguage": "nl-NL",
+      "publisher": {
+        "@id": "https://www.bill-e.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.bill-e.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Werkt Bill-e met mijn kassasysteem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meestal wel, en je hoeft je kassa of kassasoftware er niet voor te vervangen. Bill-e komt bij je op het netwerk als bonprinter. Print je kassa naar een bonprinter op het netwerk, zoals veel kassa's in horeca en retail? Dan werkt het nu. Voor iPad- en cloudkassa's die zelf een Epson-printer zoeken (zoals Lightspeed, Square en SumUp) is de ondersteuning gebouwd; die testen we nu per kassa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik mijn bonprinter wegdoen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, dat is precies het idee. Bill-e neemt de plek van je bonprinter in: je kassa print naar Bill-e en je klant krijgt de bon op z'n telefoon. Geen papier en geen bonrollen meer. Wil je toch papier erbij houden, of eerst een tijdje beide laten draaien? Dan zet je Bill-e náást je bonprinter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat kost Bill-e?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De Bill-e-unit krijg je in bruikleen: je koopt niets. Je betaalt een vast basisbedrag per maand per kassa plus een klein bedrag per bon. Er zit geen limiet op het aantal bonnen. We maken de prijs nu op maat voor onze pilotlocaties: neem contact op en vertel welk kassasysteem en hoeveel kassa's je hebt. Voor de klant is het altijd gratis: geen app, geen account. Op de prijzen-pagina staat een rekenhulp die laat zien wat je papieren bonrollen nu kosten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat gebeurt er als het internet even wegvalt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dan raak je geen bon kwijt. De Bill-e-unit bewaart elke bon en stuurt hem door zodra de verbinding terug is. Wil je klant de bon dan nog? Je zet hem vanuit je beheerpagina terug op de tag."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heeft mijn klant een app nodig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. De digitale bon opent gewoon in de browser van de telefoon, na een tik op de tag bij de kassa. Geen app downloaden, geen account aanmaken. Wie al z'n bonnen op één plek wil bewaren, kan binnenkort de Bill-e app gebruiken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waar is Bill-e al actief?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bill-e zit in de pilotfase. De eerste pilot draait: daar wordt elke kassabon automatisch digitaal vastgelegd. We zoeken nu een handvol winkels en horecazaken in Nederland die als eerste meedoen."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -2359,18 +2243,32 @@
   <section class="demo" id="demo">
     <div class="section-head">
       <div>
-        <div class="section-label reveal">Probeer het zelf</div>
+        <div class="section-label reveal">Zo werkt het</div>
         <h2 class="section-title reveal">Van kassa<br><em>naar telefoon.</em></h2>
       </div>
       <p class="section-desc reveal">
-        Sta even zelf achter de kassa. Bestel iets, reken af en tik de tag.
-        Je kassa print naar Bill-e in plaats van naar papier, en je klant
-        heeft de bon meteen op z'n telefoon. Wil je toch papier erbij? Zet
-        de bonprinter erbij en kijk hoe dat gaat.
+        Van papieren bon naar één tik, bij elke soort zaak. De film duurt
+        44 seconden.
       </p>
     </div>
 
-    <div class="dm clip3d reveal" id="dm" data-state="order" data-paper="off">
+    <div class="film reveal" id="film">
+      <video id="film-video" controls preload="none" width="1920" height="1080" poster="/film/bill-e-film.jpg">
+        <source src="/film/bill-e-film.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="nl" label="Nederlands" src="/film/bill-e-film.vtt">
+      </video>
+      <button class="film-play" id="film-play" type="button" hidden>
+        <span class="btn btn-primary"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M1 1.8v14.4a.8.8 0 0 0 1.2.7l12.3-7.2a.8.8 0 0 0 0-1.4L2.2 1.1A.8.8 0 0 0 1 1.8z"/></svg> Bekijk de film</span>
+      </button>
+    </div>
+
+    <div class="film-try">
+      <p>Liever zelf achter de kassa? Bestel iets, reken af en tik de tag.</p>
+      <button class="btn btn-ghost" id="dm-open" type="button" aria-expanded="false" aria-controls="dm">Probeer de demo</button>
+    </div>
+
+
+    <div class="dm clip3d" id="dm" hidden data-state="order" data-paper="off">
       <div class="dm-bar">
         <ol class="dm-steps" id="dm-steps">
           <li data-s="order" class="on"><span>1</span>Bestel</li>
@@ -2554,7 +2452,7 @@
 
       <div class="k-specs reveal">
         <div><span class="k">Formaat</span><span class="v">7 × 4,5 × 1,2 cm<small>Kleiner dan een bankpas. Past naast elke kassa.</small></span></div>
-        <div><span class="k">Aansluiten</span><span class="v">Eén USB-C-kabel<small>Alleen voor stroom. De rest gaat via je WiFi.</small></span></div>
+        <div><span class="k">Aansluiten</span><span class="v">Eén USB-C-kabel<small>De bonnen gaan via je WiFi. Je sluit het zelf aan, wij helpen je erbij.</small></span></div>
         <div><span class="k">Bediening</span><span class="v">Geen<small>Geen scherm, geen knoppen. Een lampje laat zien dat alles werkt.</small></span></div>
         <div><span class="k">Internet weg?</span><span class="v">Geen bon kwijt<small>Het kastje bewaart de bonnen en stuurt ze door zodra het weer kan.</small></span></div>
         <div><span class="k">Updates</span><span class="v">Gaan vanzelf<small>'s Nachts, via WiFi. Je merkt er niets van.</small></span></div>
@@ -2563,14 +2461,7 @@
       </div>
     </div>
 
-    <div class="section-label k-steps-label reveal">Zo sluit je hem aan</div>
-    <ol class="k-steps reveal">
-      <li><b>Stekker erin</b><p>Het lampje knippert: het kastje is klaar om in te stellen.</p></li>
-      <li><b>Kies je WiFi</b><p>Met je telefoon, via het netwerk ‘Bill-e Setup’. Vul ook je e-mailadres in. Geen app nodig.</p></li>
-      <li><b>Open de mail</b><p>Tik op de link van Bill-e en vul de gegevens van je zaak in. Daarna is het kastje aan je zaak gekoppeld.</p></li>
-      <li><b>Kassa instellen</b><p>Laat je kassa naar Bill-e printen in plaats van naar papier. Wij helpen je daar gewoon bij.</p></li>
-      <li><b>Testbon</b><p>Reken één keer af. Zie je ‘Je bent live!’? Dan ben je klaar.</p></li>
-    </ol>
+
   </section>
 
   <!-- ─── HOE HET WERKT ─── -->
@@ -2581,17 +2472,16 @@
         <h2 class="section-title reveal">Je bonprinter<br><em>mag weg.</em></h2>
       </div>
       <p class="section-desc reveal">
-        Bill-e neemt de plek van je bonprinter in. Je kassa print naar het
-        kastje en elke bon is digitaal: geen papier, geen bonrollen, geen
-        printer die vastloopt. Wil je papier erbij houden, of eerst rustig
-        beginnen? Dan zet je Bill-e náást je bonprinter.
+        Je kassa print naar het kastje in plaats van naar papier: geen
+        bonrollen meer, en geen printer die vastloopt. Wil je papier erbij
+        houden, of eerst rustig beginnen? Dan zet je Bill-e náást je bonprinter.
       </p>
     </div>
 
     <div class="w-tabs reveal" role="tablist" aria-label="Opstellingen">
       <button class="w-tab" role="tab" id="wt-zonder" aria-controls="wp-zonder" aria-selected="true" type="button">Zonder papier <span class="pill live"><span class="d"></span>Standaard</span></button>
       <button class="w-tab" role="tab" id="wt-naast" aria-controls="wp-naast" aria-selected="false" tabindex="-1" type="button">Naast je printer <span class="pill future">Optie</span></button>
-      <button class="w-tab" role="tab" id="wt-tussen" aria-controls="wp-tussen" aria-selected="false" tabindex="-1" type="button">Tussen kassa en printer <span class="pill soon">In ontwikkeling</span></button>
+
     </div>
 
     <!-- 1 · no paper: the standard -->
@@ -2614,9 +2504,6 @@
       <div class="w-info">
         <span class="pill live"><span class="d"></span>De standaard</span>
         <h3>Zonder papier</h3>
-        <p>Bill-e neemt de plek van de bonprinter in. Je kassa print naar Bill-e,
-          zoals hij eerst naar papier printte, en elke bon is alleen nog digitaal.
-          Je klant tikt de tag en heeft de bon.</p>
         <dl>
           <div><dt>Je bonprinter</dt><dd>Niet meer nodig. Geen bonrollen, geen papier.</dd></div>
           <div><dt>Je kassa</dt><dd>Print naar Bill-e in plaats van naar papier. Eenmalig ingesteld, wij helpen.</dd></div>
@@ -2644,75 +2531,13 @@
       <div class="w-info">
         <span class="pill future">Optie</span>
         <h3>Naast je printer</h3>
-        <p>Wil je papier erbij houden, of eerst een tijdje beide laten draaien?
-          Dan krijgt je kassa er één printer bij: Bill-e. Elke bon gaat naar
-          allebei, en je zet de bonprinter uit wanneer jij er klaar voor bent.</p>
+        <p>Elke bon gaat naar allebei. Je zet de bonprinter uit wanneer jij er klaar voor bent.</p>
         <dl>
           <div><dt>Je bonprinter</dt><dd>Blijft staan en print gewoon door.</dd></div>
           <div><dt>Je kassa</dt><dd>Eén extra printer erbij, eenmalig ingesteld. Wij helpen.</dd></div>
           <div><dt>Handig als</dt><dd>Je klanten nog om papier vragen, of je eerst wilt wennen.</dd></div>
         </dl>
       </div>
-    </div>
-
-    <!-- 3 · option: between till and printer -->
-    <div class="w-panel hidden" role="tabpanel" id="wp-tussen" aria-labelledby="wt-tussen">
-      <div class="w-diagram">
-        <div class="flow" aria-hidden="true">
-          <div class="flow-col"><div class="fn"><b>Kassa</b><small>zoals altijd</small></div></div>
-          <div class="flow-wire"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="wifi" d="M0 50 H100"/></svg></div>
-          <div class="flow-col"><div class="fn bille"><b>Bill-e</b><small>geeft door</small></div></div>
-          <div class="flow-wire"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50 C50 50 50 25 100 25"/><path class="wifi" d="M0 50 C50 50 50 75 100 75"/></svg></div>
-          <div class="flow-col two">
-            <div class="fn keep"><b>Bonprinter</b><small>print gewoon</small></div>
-            <div class="fn"><b>Telefoon</b><small>digitale bon</small></div>
-          </div>
-        </div>
-      </div>
-      <div class="w-info">
-        <span class="pill soon">In ontwikkeling</span>
-        <h3>Tussen kassa en printer</h3>
-        <p>Papier erbij, maar kent je kassa maar één printer? Dan print je kassa
-          naar Bill-e, en Bill-e geeft elke bon meteen door aan je eigen
-          bonprinter.</p>
-        <dl>
-          <div><dt>Je bonprinter</dt><dd>Blijft staan en print elke bon, via Bill-e.</dd></div>
-          <div><dt>Je kassa</dt><dd>Print naar Bill-e in plaats van rechtstreeks naar de printer.</dd></div>
-          <div><dt>Handig als</dt><dd>Je kassa geen tweede printer kan toevoegen.</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <p class="w-note reveal">Meteen zonder papier, of eerst naast je printer: dat kies je zelf. Wat bij je kassa past, zoeken we samen uit.</p>
-
-    <div class="section-label moments-label reveal">Waar pakt je klant de bon?</div>
-    <div class="moments">
-      <div class="moment reveal">
-        <div class="moment-head"><h3>Bij de kassa</h3><span class="pill live"><span class="d"></span>Werkt nu</span></div>
-        <p>De tag ligt naast de kassa. Na het afrekenen houdt je klant z'n telefoon
-          ertegen en ziet de bon. Elke tik toont de laatste bon.</p>
-      </div>
-      <div class="moment reveal">
-        <div class="moment-head"><h3>Aan tafel</h3><span class="pill future">Gepland</span></div>
-        <p>Voor horeca: een vaste tag op elke tafel. Je gast tikt en ziet de rekening
-          van zijn eigen tafel, ook als het druk is.</p>
-      </div>
-      <div class="moment reveal">
-        <div class="moment-head"><h3>In de Bill-e app</h3><span class="pill future">Binnenkort</span></div>
-        <p>Wie de Bill-e app heeft, bewaart de bon met één tik en heeft al z'n
-          bonnen bij elkaar, van elke zaak. Zonder app werkt het ook gewoon.</p>
-      </div>
-    </div>
-
-    <div class="m-cta reveal" id="voor-winkels">
-      <div>
-        <div class="m-cta-label">Pilotlocaties gezocht</div>
-        <p class="phase-note">
-          We zoeken een handvol winkels en horecazaken die <span class="key">als eerste</span>
-          digitale bonnen willen aanbieden. Wij regelen de installatie en denken met je mee.
-        </p>
-      </div>
-      <a href="#contact" class="btn btn-primary">Word partner →</a>
     </div>
   </section>
 
@@ -2723,24 +2548,20 @@
         <div class="section-label reveal">Voor wie</div>
         <h2 class="section-title reveal">Van één toonbank<br><em>tot meerdere zaken.</em></h2>
       </div>
-      <p class="section-desc reveal">
-        Een winkel met één kassa merkt andere dingen dan een druk café of
-        een ondernemer met een paar zaken. Dit levert Bill-e je op.
-      </p>
     </div>
 
     <div class="who-list reveal">
       <div>
         <h3>Je hebt een winkel</h3>
-        <p>Bij een fiets, een ring of een wasmachine is de bon jaren later nog nodig. Nu staat hij op de telefoon van je klant, en zoek jij hem in een paar tellen terug.</p>
+        <p>De bon van een fiets, ring of wasmachine zoek je zo terug, ook als je klant hem kwijt is.</p>
       </div>
       <div>
         <h3>Je hebt een horecazaak</h3>
-        <p>Op drukke uren wil je doorwerken, geen bonrol verwisselen. Je gast tikt bij de kassa en heeft de bon met btw. Handig voor wie zakelijk eet.</p>
+        <p>Geen bonrol verwisselen als het druk is, en je gast heeft meteen de bon met btw.</p>
       </div>
       <div>
         <h3>Je hebt meer kassa's of zaken</h3>
-        <p>Elke kassa krijgt een eigen kastje met een eigen tag. Alles komt samen in één login, waarin je zo van zaak wisselt.</p>
+        <p>Elke kassa een eigen kastje en tag, en al je zaken in één login.</p>
       </div>
     </div>
 
@@ -2797,30 +2618,16 @@
         <div class="section-label reveal">Over Bill-e</div>
         <h2 class="section-title reveal">Gebouwd in<br><em>Apeldoorn.</em></h2>
       </div>
-    </div>
-
-    <div class="about-grid">
       <div class="about-lede reveal">
         <p>
-          Bill-e begon met een simpele ergernis: kassabonnen. Ze vervagen,
-          raken kwijt of belanden verfrommeld in een la — terwijl je ze nodig
-          hebt voor garantie, declaraties en de Belastingdienst.
-        </p>
-        <p>
-          Daarom bouwen we de digitale kassabon zoals die hoort te zijn:
-          automatisch vastgelegd bij de kassa, direct op de telefoon van je
-          klant, zonder app of account. In 2026 zijn we gestart met de
-          eerste pilot, en van daaruit breiden we uit.
+          Kassabonnen vervagen, raken kwijt of belanden verfrommeld in een la.
+          Daarom bouwt Berend Ooms in Apeldoorn aan Bill-e. In 2026 startte
+          de eerste pilot.
         </p>
         <p class="about-sign">
-          Korte lijnen: je mailt niet met een supportafdeling, maar met de oprichter.
+          Korte lijnen: je mailt niet met een supportafdeling, maar met de oprichter,
+          via <a href="mailto:berend@bill-e.com">berend@bill-e.com</a>.
         </p>
-      </div>
-      <div class="about-facts reveal">
-        <div><span class="k">Oprichter</span><span class="v">Berend Ooms</span></div>
-        <div><span class="k">Basis</span><span class="v">Apeldoorn, NL</span></div>
-        <div><span class="k">Gestart</span><span class="v">2026</span></div>
-        <div><span class="k">Contact</span><span class="v"><a href="mailto:berend@bill-e.com">berend@bill-e.com</a></span></div>
       </div>
     </div>
   </section>
@@ -2830,79 +2637,14 @@
     <div class="section-head">
       <div>
         <div class="section-label reveal">Veelgestelde vragen</div>
-        <h2 class="section-title reveal">Alles over de<br><em>digitale kassabon.</em></h2>
+        <h2 class="section-title reveal">Goed om<br><em>te weten.</em></h2>
       </div>
       <p class="section-desc reveal">
-        Hoe het werkt, wat de Belastingdienst ervan vindt en wat er
-        voor jou verandert. Staat je vraag er niet bij? Mail ons gerust.
+        Staat je vraag er niet bij? Mail ons gerust.
       </p>
     </div>
 
     <div class="faq-list">
-
-      <details class="faq-item reveal">
-        <summary>Wat is een digitale kassabon?</summary>
-        <p class="faq-answer">
-          Een digitale kassabon is een elektronisch aankoopbewijs met precies
-          dezelfde gegevens als een papieren bon: alle artikelen, bedragen,
-          BTW en de datum. Bij Bill-e wordt de bon op het moment van afdrukken
-          bij de kassa digitaal vastgelegd. Je opent hem direct via een unieke
-          link — zonder papier en zonder scannen. Zo'n digitale bon is ook een
-          volwaardig betalingsbewijs — hoe die regels zitten lees je in
-          <a href="/kassabon-verplicht">is een kassabon verplicht?</a>
-          <a href="/digitale-kassabon">Lees de complete gids over de digitale kassabon →</a>
-        </p>
-      </details>
-
-      <details class="faq-item reveal">
-        <summary>Heb ik een app nodig voor mijn digitale bon?</summary>
-        <p class="faq-answer">
-          Nee. Je digitale bon opent gewoon in de browser van je telefoon,
-          via een unieke link of een tap op de NFC-tag bij de kassa.
-          Geen app downloaden, geen account aanmaken. Wil je al je bonnen
-          op één plek bewaren? Daarvoor komt binnenkort de Bill-e app.
-        </p>
-      </details>
-
-      <details class="faq-item reveal">
-        <summary>Wat is het voordeel van de Bill-e app?</summary>
-        <p class="faq-answer">
-          De Bill-e app komt binnenkort. Zonder app is elke bon een losse
-          link, foto of PDF die je zelf moet bewaren — en later dus ook zelf
-          moet terugzoeken. In de Bill-e app staan al je bonnen bij elkaar:
-          overzichtelijk per datum en per zaak, met alle artikelen, bedragen
-          en BTW. Zo heb je je aankoopbewijs voor de
-          <a href="/kassabon-kwijt">garantie</a> altijd binnen handbereik en
-          zie je precies wat je waar uitgeeft.
-        </p>
-      </details>
-
-      <details class="faq-item reveal">
-        <summary>Hoe lang moet ik bonnetjes bewaren voor de Belastingdienst?</summary>
-        <p class="faq-answer">
-          Ondernemers (ZZP en MKB) zijn verplicht hun administratie — inclusief
-          bonnetjes — <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/administratie_bewaren/administratie_bewaren" target="_blank" rel="noopener">zeven jaar te bewaren</a>. Digitale bonnen tellen daarbij
-          gewoon mee, zolang ze volledig en leesbaar zijn. Bill-e legt artikelen,
-          bedragen en BTW automatisch vast, zodat je administratie altijd op
-          orde is. Als consument is het slim om een bon te bewaren zolang de
-          <a href="/kassabon-kwijt">garantie</a> op het product loopt.
-          <a href="/bonnetjes-bewaren">Lees onze volledige gids over bonnetjes bewaren →</a>
-        </p>
-      </details>
-
-      <details class="faq-item reveal">
-        <summary>Hoe digitaliseer ik als ondernemer mijn kassabonnen?</summary>
-        <p class="faq-answer">
-          Met Bill-e hoef je je huidige systemen daarvoor vrijwel niet aan te
-          passen. Je kassa en afrekenproces blijven precies zoals ze zijn: je
-          kassa print naar Bill-e in plaats van naar je bonprinter, en Bill-e
-          maakt van elke bon automatisch een digitale versie. Geen nieuwe kassasoftware,
-          geen extra handelingen voor je personeel, en je klant opent de bon
-          zonder app. Interesse als winkel of horecazaak? Neem contact op.
-          Twijfel je wat je aan kassa-hardware nodig hebt? Lees
-          <a href="/bonprinter-vervangen">wat een bonprinter echt kost →</a>
-        </p>
-      </details>
 
       <details class="faq-item reveal">
         <summary>Werkt Bill-e met mijn kassasysteem?</summary>
@@ -2931,15 +2673,6 @@
       </details>
 
       <details class="faq-item reveal">
-        <summary>Wat gebeurt er als het internet even wegvalt?</summary>
-        <p class="faq-answer">
-          Dan raak je geen bon kwijt. De Bill-e-unit bewaart elke bon en
-          stuurt hem door zodra de verbinding terug is. Wil je klant de bon
-          dan nog? Je zet hem vanuit je beheerpagina terug op de tag.
-        </p>
-      </details>
-
-      <details class="faq-item reveal">
         <summary>Wat kost Bill-e?</summary>
         <p class="faq-answer">
           <strong>De Bill-e-unit</strong> krijg je in bruikleen: je koopt niets.
@@ -2953,13 +2686,21 @@
       </details>
 
       <details class="faq-item reveal">
-        <summary>Werkt Bill-e met boekhoudsoftware zoals Exact, Moneybird of e-Boekhouden.nl?</summary>
+        <summary>Wat gebeurt er als het internet even wegvalt?</summary>
         <p class="faq-answer">
-          Dat is precies waar we naartoe bouwen: zakelijke aankopen die met
-          artikelen en BTW direct in je boekhouding staan. Koppelingen met
-          Exact, Moneybird en e-Boekhouden.nl staan op de roadmap.
-          Wat een kassabon nu al waard is voor je aangifte, lees je in
-          <a href="/kassabon-btw">btw terugvragen met een kassabon →</a>
+          Dan raak je geen bon kwijt. De Bill-e-unit bewaart elke bon en
+          stuurt hem door zodra de verbinding terug is. Wil je klant de bon
+          dan nog? Je zet hem vanuit je beheerpagina terug op de tag.
+        </p>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>Heeft mijn klant een app nodig?</summary>
+        <p class="faq-answer">
+          Nee. De digitale bon opent gewoon in de browser van de telefoon,
+          na een tik op de tag bij de kassa. Geen app downloaden, geen
+          account aanmaken. Wie al z'n bonnen op één plek wil bewaren, kan
+          binnenkort de Bill-e app gebruiken.
         </p>
       </details>
 
@@ -2973,6 +2714,11 @@
       </details>
 
     </div>
+    <p class="faq-more reveal">
+      Lees ook: <a href="/digitale-kassabon">wat een digitale kassabon is</a>,
+      <a href="/bonnetjes-bewaren">bonnen bewaren voor de Belastingdienst</a> en
+      <a href="/kassabon-btw">btw terugvragen met een kassabon</a>.
+    </p>
   </section>
 
   <!-- ─── CONTACT ─── -->
@@ -3459,6 +3205,29 @@
       $('dm-auto').addEventListener('click', autoplay);
       reset();
       drawWires();
+    })();
+
+    // ─── Film, and the demo behind its button ───────────────────────
+    (function () {
+      const video = document.getElementById('film-video'), play = document.getElementById('film-play');
+      const demo = document.getElementById('dm'), open = document.getElementById('dm-open');
+      const track = (name) => { if (typeof gtag === 'function') gtag('event', name); };
+      video.controls = false;
+      play.hidden = false;
+      play.addEventListener('click', () => { play.hidden = true; video.controls = true; video.play(); video.focus(); track('film_play'); });
+      video.addEventListener('ended', () => track('film_complete'));
+      function show() {
+        if (!demo.hidden) return;
+        demo.hidden = false;
+        open.parentElement.hidden = true;
+        open.setAttribute('aria-expanded', 'true');
+        video.pause();
+        window.dispatchEvent(new Event('resize'));   // the demo draws its cables again at its real size
+        track('demo_open');
+      }
+      open.addEventListener('click', () => { show(); demo.scrollIntoView(); });
+      document.querySelectorAll('a[href="#dm"]').forEach(a => a.addEventListener('click', show));
+      if (location.hash === '#dm') { show(); demo.scrollIntoView(); }
     })();
 
     // ─── Opstellingen: tabs ─────────────────────────────────────────
